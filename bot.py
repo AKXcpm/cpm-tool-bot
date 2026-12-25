@@ -87,7 +87,7 @@ def set_custom_hours(tg_id: int, hours: int):
 
 # STARS  payment (users pay then send receipt to bot → admin)
 
-CONTACT_USERNAME = "@arlegends"
+CONTACT_USERNAME = "@UZZ440"
 CONTACT_USER = CONTACT_USERNAME.lstrip("@").strip()
 ADMIN_DM_URL = f"https://t.me/{CONTACT_USER}"
 
