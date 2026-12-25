@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+<title>AR LEGENDS CPM1 PAKISTAN — Access Core</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#05070d;
+  --bg-deep:#020307;
+  --panel:rgba(12,17,29,.88);
+  --panel-top:rgba(21,30,50,.95);
+  --line:rgba(74,158,255,.22);
+  --line-hi:rgba(74,158,255,.68);
+  --text:#f0f6ff;
+  --muted:#8796b2;
+  --ice:#4a9eff;
+  --ice-hi:#93c5fd;
+  --ice-dark:#1746a2;
+  --danger:#ff4d6d;
+  --mono:"JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+
+/* Heavy Monochromatic Ice-Blue & Obsidian Depth */
+body{
+  background:
+    radial-gradient(ellipse 95% 50% at 50% -14%,rgba(74,158,255,.26),transparent 62%),
+    radial-gradient(ellipse 65% 45% at 50% 108%,rgba(23,70,162,.28),transparent 65%),
+    linear-gradient(180deg,#070b15 0%,var(--bg-deep) 100%);
+  padding:20px 16px 36px;
+  position:relative;
+}
+
+/* Anime Speed-Lines & 3D Perspective Grid */
+body::before{
+  content:"";
+  position:fixed;inset:-35px;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right,rgba(74,158,255,.045) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(74,158,255,.045) 1px,transparent 1px);
+  background-size:34px 34px;
+  transform:perspective(680px) rotateX(24deg) scale(1.15);
+  transform-origin:top center;
+  animation:heavyGrid 16s linear infinite;
+}
+@keyframes heavyGrid{
+  0%{background-position:0 0}
+  100%{background-position:34px 68px}
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 44px,
+    rgba(147,197,253,.03) 45px,
+    transparent 46px
+  );
+  animation:animeStreaks 7s linear infinite;
+}
+@keyframes animeStreaks{
+  0%{transform:translateX(-46px)}
+  100%{transform:translateX(46px)}
+}
+
+.wrap{
+  max-width:416px;margin:0 auto;min-height:88vh;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:1;perspective:1100px;
+}
+
+/* 3D Floating Anime Core Emblem */
+.core-stage{
+  display:flex;flex-direction:column;align-items:center;margin-bottom:16px;
+}
+.emblem-3d{
+  position:relative;
+  width:76px;height:76px;border-radius:22px;
+  background:linear-gradient(155deg,#1d3b73,#0b1324 65%,#060912);
+  border:1.5px solid rgba(147,197,253,.55);
+  box-shadow:
+    0 10px 0 #03050a,
+    0 20px 38px rgba(0,0,0,.78),
+    0 0 28px rgba(74,158,255,.28),
+    inset 0 2px 3px rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:12px;
+  transform-style:preserve-3d;
+  animation:coreFloat3d 3.8s ease-in-out infinite;
+}
+.emblem-3d::before{
+  content:"";position:absolute;inset:-5px;border-radius:26px;
+  border:1px dashed rgba(147,197,253,.35);
+  animation:ringSpin 11s linear infinite;
+  pointer-events:none;
+}
+@keyframes coreFloat3d{
+  0%,100%{transform:translateY(0) rotateY(-10deg) rotateX(6deg)}
+  50%{transform:translateY(-6px) rotateY(10deg) rotateX(-4deg)}
+}
+@keyframes ringSpin{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+.em-hero{
+  font-size:2.15rem;line-height:1;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.75));
+  animation:heroPulse 2.2s ease-in-out infinite;
+}
+@keyframes heroPulse{
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.12) rotate(-5deg)}
+}
+
+.brand{
+  text-align:center;font-family:var(--mono);font-weight:900;font-size:1.34rem;
+  letter-spacing:.08em;
+  background:linear-gradient(90deg,#ffffff,var(--ice-hi),var(--ice),var(--ice-hi),#ffffff);
+  background-size:220% auto;
+  -webkit-background-clip:text;color:transparent;
+  animation:titleShine 4s linear infinite;
+}
+@keyframes titleShine{0%{background-position:0% center}100%{background-position:220% center}}
+.sub{
+  text-align:center;color:var(--muted);font-size:.84rem;margin-top:5px;
+  font-family:var(--mono);letter-spacing:.02em;
+}
+.em-drift{
+  display:inline-block;
+  animation:emDrift 2s ease-in-out infinite;
+}
+@keyframes emDrift{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-2.5px) scale(1.16)}
+}
+
+/* Heavy 3D Monolith Auth Card */
+.card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(175deg,var(--panel-top),var(--panel));
+  backdrop-filter:blur(18px);
+  border:1px solid var(--line);border-radius:22px;padding:20px 18px 22px;
+  box-shadow:
+    0 10px 0 #03050a,
+    0 24px 54px rgba(0,0,0,.8),
+    0 0 32px rgba(74,158,255,.1),
+    inset 0 1px 0 rgba(255,255,255,.14);
+}
+.card::after{
+  content:"";position:absolute;top:0;left:-140%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(147,197,253,.09),transparent);
+  transform:skewX(-24deg);animation:heavySweep 6s ease-in-out infinite;pointer-events:none;
+}
+@keyframes heavySweep{0%,68%{left:-140%}100%{left:170%}}
+
+/* 3D Mode Switcher */
+.tabs{
+  position:relative;
+  display:flex;background:#070a12;
+  border:1px solid rgba(74,158,255,.18);
+  border-radius:14px;padding:4px;margin-bottom:16px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.65);
+}
+.tab{
+  flex:1;border:0;background:transparent;color:var(--muted);
+  font-family:var(--mono);font-weight:800;padding:10px 8px;border-radius:11px;
+  cursor:pointer;font-size:.84rem;letter-spacing:.04em;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .18s cubic-bezier(.22,1,.36,1);
+}
+.tab.on{
+  background:linear-gradient(180deg,#5ba8ff,#1e56c7);
+  color:#fff;
+  box-shadow:0 4px 0 #0b2459,0 8px 18px rgba(74,158,255,.32),inset 0 1px 0 rgba(255,255,255,.35);
+  transform:translateY(-1px);
+}
+
+.field{margin-bottom:13px;position:relative}
+.f-ico{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  font-size:1rem;pointer-events:none;
+  animation:icoBob 2.4s ease-in-out infinite;
+}
+@keyframes icoBob{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-56%) scale(1.1)}}
+
+input{
+  width:100%;background:#070b14;
+  border:1px solid rgba(74,158,255,.22);border-radius:13px;
+  padding:14px 56px 14px 40px;color:var(--text);
+  font-family:var(--mono);font-size:.88rem;outline:none;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.55);
+  transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
+}
+input:focus{
+  background:#090e1a;
+  border-color:var(--ice-hi);
+  box-shadow:0 0 0 3px rgba(74,158,255,.18),inset 0 2px 5px rgba(0,0,0,.55);
+}
+input::placeholder{color:#5e6d88;font-family:var(--sans);font-size:.9rem}
+
+.eye{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:rgba(74,158,255,.12);border:1px solid rgba(74,158,255,.26);
+  color:var(--ice-hi);cursor:pointer;font-family:var(--mono);font-size:.7rem;font-weight:800;
+  padding:5px 8px;border-radius:8px;transition:all .15s ease;
+}
+.eye:hover{background:rgba(74,158,255,.22);color:#fff}
+
+/* Heavy 3D Execute Button */
+.btn{
+  width:100%;border:0;border-radius:14px;padding:14px 16px;margin-top:6px;
+  font-family:var(--mono);font-weight:900;font-size:.92rem;letter-spacing:.06em;
+  cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,#56a4ff 0%,#2563eb 52%,#163f9e 100%);
+  box-shadow:
+    0 6px 0 #08183b,
+    0 14px 28px rgba(37,99,235,.42),
+    inset 0 1px 0 rgba(255,255,255,.4);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .14s cubic-bezier(.22,1,.36,1),filter .16s ease,box-shadow .16s ease;
+}
+.btn:hover{
+  filter:brightness(1.07);
+  transform:translateY(-2px);
+  box-shadow:
+    0 8px 0 #08183b,
+    0 18px 34px rgba(74,158,255,.48),
+    inset 0 1px 0 rgba(255,255,255,.48);
+}
+.btn:active{
+  transform:translateY(4px);
+  box-shadow:0 2px 0 #08183b,0 6px 14px rgba(37,99,235,.3);
+}
+.btn.loading .btn-em{animation:spinFast .7s linear infinite}
+@keyframes spinFast{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+.err{
+  font-family:var(--mono);color:var(--ice-hi);font-size:.79rem;
+  text-align:center;margin-top:13px;min-height:1.3em;line-height:1.4;
+}
+.err.is-err{color:#ff8ca1}
+
+.hint{
+  color:var(--muted);font-family:var(--mono);font-size:.73rem;
+  text-align:center;margin-top:15px;letter-spacing:.02em;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="core-stage">
+    <div class="emblem-3d">
+      <span class="em-hero" id="heroEmoji">🛡️</span>
+    </div>
+    <div class="brand">AR LEGENDS CPM1 PAKISTAN </div>
+    <div class="sub"><span class="em-drift">⚡</span> Sign in with your CPM1 account <span class="em-drift">🎮</span></div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button type="button" class="tab on" id="tabL"><span>🔑</span><span>Login</span></button>
+      <button type="button" class="tab" id="tabR"><span>🚀</span><span>Register</span></button>
+    </div>
+    <form id="form">
+      <div class="field">
+        <span class="f-ico">📧</span>
+        <input type="email" id="email" placeholder="Email" required autocomplete="username"/>
+      </div>
+      <div class="field">
+        <span class="f-ico">🔒</span>
+        <input type="password" id="pass" placeholder="Password" required autocomplete="current-password"/>
+        <button type="button" class="eye" id="eye">SHOW</button>
+      </div>
+      <button type="submit" class="btn" id="go">
+        <span class="btn-em" id="btnEm">⚡</span>
+        <span id="btnTxt">LOGIN</span>
+      </button>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+
+  <p class="hint"><span class="em-drift">🌀</span> Open this Mini App from the Telegram bot · Open App</p>
+</div>
+
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#05070d'); tg.setBackgroundColor('#05070d'); } catch(e){} }
+let mode = 'login';
+const heroEmoji = document.getElementById('heroEmoji');
+const btnEm = document.getElementById('btnEm');
+const btnTxt = document.getElementById('btnTxt');
+const goBtn = document.getElementById('go');
+const errEl = document.getElementById('err');
+
+document.getElementById('tabL').onclick = () => {
+  mode='login';
+  document.getElementById('tabL').classList.add('on');
+  document.getElementById('tabR').classList.remove('on');
+  heroEmoji.textContent='🛡️';
+  btnEm.textContent='⚡';
+  btnTxt.textContent='LOGIN';
+  errEl.classList.remove('is-err');
+  errEl.textContent='';
+};
+document.getElementById('tabR').onclick = () => {
+  mode='register';
+  document.getElementById('tabR').classList.add('on');
+  document.getElementById('tabL').classList.remove('on');
+  heroEmoji.textContent='🔥';
+  btnEm.textContent='🚀';
+  btnTxt.textContent='REGISTER';
+  errEl.classList.remove('is-err');
+  errEl.textContent='';
+};
+document.getElementById('eye').onclick = () => {
+  const i=document.getElementById('pass');
+  const b=document.getElementById('eye');
+  if(i.type==='password'){ i.type='text'; b.textContent='HIDE'; }
+  else { i.type='password'; b.textContent='SHOW'; }
+};
+function tgUser() {
+  const initData = (tg && tg.initData) || '';
+  let tg_id=null, username='', first_name='', last_name='';
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+    const u = tg.initDataUnsafe.user;
+    tg_id = u.id; username = u.username||''; first_name = u.first_name||''; last_name = u.last_name||'';
+  }
+  return { initData, tg_id, username, first_name, last_name };
+}
+document.getElementById('form').onsubmit = async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('pass').value;
+  const u = tgUser();
+  if (!u.initData && !u.tg_id) {
+    errEl.classList.add('is-err');
+    errEl.textContent = '⚠️ Open from Telegram bot → Open App';
+    return;
+  }
+  errEl.classList.remove('is-err');
+  goBtn.classList.add('loading');
+  errEl.textContent = mode==='login' ? '⏳ Signing in…' : '⏳ Creating account…';
+  try {
+    const res = await fetch(mode==='login'?'/api/cpm_login':'/api/cpm_register', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email, password, ...u })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      errEl.textContent = '✅ Access granted — entering…';
+      location.href = '/app';
+    } else {
+      let m=data.error||data.message||'Failed';
+      if(String(m).includes('EMAIL_EXISTS')) m='Email already used — switch to Login';
+      if(String(m).toLowerCase().includes('load')) m='Profile setup failed — try Login once, or open the game once then Login';
+      errEl.classList.add('is-err');
+      errEl.textContent='❌ '+m;
+    }
+  } catch (ex) {
+    errEl.classList.add('is-err');
+    errEl.textContent = '❌ '+String(ex);
+  } finally {
+    goBtn.classList.remove('loading');
+  }
+};
+</script>
+</body>
+</html>
