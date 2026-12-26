@@ -87,7 +87,7 @@ def set_custom_hours(tg_id: int, hours: int):
 
 # STARS  payment (users pay then send receipt to bot → admin)
 
-CONTACT_USERNAME = "@UZZ440"
+CONTACT_USERNAME = "@arlegends"
 CONTACT_USER = CONTACT_USERNAME.lstrip("@").strip()
 ADMIN_DM_URL = f"https://t.me/{CONTACT_USER}"
 
@@ -1309,7 +1309,7 @@ def start_text(user):
     fname = user.first_name or "Player"
 
     return (
-        "🧭 <b>AKE CPM TOOL🇺🇿\n"
+        "🧭 <b>𝐀𝐑 𝐋𝐄𝐆𝐄𝐍𝐃𝐒 𝐂𝐏𝐌 𝐏𝐀𝐊𝐈𝐒𝐓𝐀𝐍</b> 🏴‍☠️\n"
         "<code>══════════════════════════</code>\n"
         "⚔️ <b>𝐎𝐩𝐞𝐫𝐚𝐭𝐢𝐯𝐞:</b> <code>%s</code>\n"
         "🪪 <b>𝐈𝐃:</b> <code>%s</code>\n"
