@@ -1309,7 +1309,7 @@ def start_text(user):
     fname = user.first_name or "Player"
 
     return (
-        "🧭 <b>𝐀𝐑 𝐋𝐄𝐆𝐄𝐍𝐃𝐒 𝐂𝐏𝐌 𝐏𝐀𝐊𝐈𝐒𝐓𝐀𝐍</b> 🏴‍☠️\n"
+        "🧭 <b>AKE CPM TOOL🇺🇿\n"
         "<code>══════════════════════════</code>\n"
         "⚔️ <b>𝐎𝐩𝐞𝐫𝐚𝐭𝐢𝐯𝐞:</b> <code>%s</code>\n"
         "🪪 <b>𝐈𝐃:</b> <code>%s</code>\n"
